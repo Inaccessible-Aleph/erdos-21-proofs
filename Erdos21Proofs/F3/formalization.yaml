@@ -98,7 +98,7 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Verified with Lean v4.33.1 (`-Dwarn.sorry=true -DwarningAsError=true`) and `#print axioms`.
+    Verified with Lean v4.36.0 (`-Dwarn.sorry=true -DwarningAsError=true`) and `#print axioms`.
     No independent human peer review is claimed.
 
 alignment:
