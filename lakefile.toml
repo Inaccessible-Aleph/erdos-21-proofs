@@ -1,0 +1,15 @@
+name = "erdos_21_proofs"
+defaultTargets = ["Erdos21Proofs"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures"
+rev = "e1528c85e79cbeb98f16943eeef9079c068c79e7"
+
+[[lean_lib]]
+name = "Erdos21Proofs"
