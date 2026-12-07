@@ -1,0 +1,111 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 21: exact value f(3) = 6"
+  description: >-
+    The minimum cardinality f(3) of a 3-uniform intersecting family of finite sets with covering
+    (transversal) number 3 equals 6 (Tripathi, 2014): achieved by the Fano plane minus one line,
+    with no 5-edge family possible.
+  authors:
+    - "Inaccessible-Aleph"
+  responsible_maintainers:
+    - "Inaccessible-Aleph"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 21"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/21"
+    type: "web discussion"
+    location: "Problem 21"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Catalogs Erdős Problem 21 and records f(3) = 6 (Tripathi 2014).
+  - title: "A result on intersecting families with maximum transversal size"
+    authors:
+      - "Amitabha Tripathi"
+    id: "https://arxiv.org/abs/1409.4610"
+    type: "paper"
+    location: "Theorem for n = 3"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes the exact value f(3) = 6 for 3-uniform intersecting families with transversal
+      number 3.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/21.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/21.lean"
+    relationship: "builds-on"
+    note: >-
+      Copies `Erdos21.IsErdosLovaszFamily` and `Erdos21.f` verbatim from this file at commit
+      e1528c85 and proves the third conjunct `f 3 = 6` of `erdos_21.variants.small_values`.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05D05"
+    - "05C65"
+
+status:
+  scope: >-
+    Proves `Erdos21.erdos_21.variants.f_three : Erdos21.f 3 = 6` with an explicit Fano-minus-one
+    upper-bound construction (kernel-checked via `decide`, no `native_decide`) and a
+    case-split-free degree double-counting lower bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos21.erdos_21.variants.f_three"
+      file: "Erdos21Proofs/F3/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Erdos21Proofs/F3/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4"
+        - "Step 5"
+      framework: "Antigravity"
+      tool_setup: >-
+        Architecture, dependency decomposition, Mathlib API verification, and red-team audit
+        conducted with Antigravity; individual leaf lemma proofs filled with Step 5 subagent
+        under strict Lean 4 compiler verification, directed and reviewed by Inaccessible-Aleph.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics is credited to Tripathi (2014).
+
+fidelity:
+  divergences: >-
+    Isolates the third conjunct `f 3 = 6` of upstream `erdos_21.variants.small_values` as a
+    standalone theorem `erdos_21.variants.f_three` using verbatim upstream definitions
+    `IsErdosLovaszFamily` and `f`.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Verified with Lean v4.33.1 (`-Dwarn.sorry=true -DwarningAsError=true`) and `#print axioms`.
+    No independent human peer review is claimed.
+
+alignment:
+  namespace: "Erdos21"
+  statements:
+    - source: >-
+        Tripathi (2014): f(3) = 6.
+      lean: "Erdos21.erdos_21.variants.f_three"
+      module: "Erdos21Proofs.F3.Solution"
+      status: "proved"

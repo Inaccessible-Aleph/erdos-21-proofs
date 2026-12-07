@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Erdos21Proofs.F3.Challenge",
+  "solution_module": "Erdos21Proofs.F3.Solution",
+  "theorem_names": [
+    "Erdos21.erdos_21.variants.f_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

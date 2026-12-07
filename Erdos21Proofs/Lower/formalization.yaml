@@ -1,0 +1,115 @@
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 21: Erdős–Lovász lower bound (8/3)n - 3 ≤ f(n)"
+  description: >-
+    For every natural number n, every n-uniform intersecting family F of finite sets whose
+    covering (transversal) number is n (i.e. every set S of size at most n - 1 is disjoint
+    from some member of F) satisfies (8 / 3) * n - 3 ≤ f(n), where f(n) is the minimum size
+    of such a family (Erdős and Lovász, 1975).
+  authors:
+    - "Inaccessible-Aleph"
+  responsible_maintainers:
+    - "Inaccessible-Aleph"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Erdős Problem 21"
+    authors:
+      - "Thomas Bloom"
+    id: "https://www.erdosproblems.com/21"
+    type: "web discussion"
+    location: "Problem 21"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Catalogs Erdős Problem 21 and records the Erdős–Lovász lower bound (8/3)n - 3 ≤ f(n).
+  - title: "Problems and results on 3-chromatic hypergraphs and some related questions"
+    authors:
+      - "Paul Erdős"
+      - "László Lovász"
+    id: "Infinite and Finite Sets (Colloq., Keszthely, 1973), Colloq. Math. Soc. János Bolyai, Vol. 10, North-Holland, 1975, pp. 609-627"
+    type: "paper"
+    location: "Section 4"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Original proof of the lower bound (8/3)n - 3 ≤ f(n) for intersecting n-uniform
+      hypergraphs with maximal covering number n.
+
+related_formalizations:
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/21.lean"
+    authors:
+      - "The Formal Conjectures Authors"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/ErdosProblems/21.lean"
+    relationship: "builds-on"
+    note: >-
+      The Challenge copies `Erdos21.IsErdosLovaszFamily`, `Erdos21.f`, and
+      `Erdos21.erdos_21.variants.lower` verbatim from this file at commit e1528c85.
+      The upstream declaration is `sorry` at that commit.
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05D05"
+    - "05C65"
+
+status:
+  scope: >-
+    Proves `Erdos21.erdos_21.variants.lower` for all `n : ℕ` (including the degenerate case
+    `n = 0` via `-3 ≤ f 0` and nonemptiness of the feasible family set for all `n ≥ 1` via the
+    complete `n`-uniform hypergraph on `2n - 1` vertices).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos21.erdos_21.variants.lower"
+      file: "Erdos21Proofs/Lower/Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "Erdos21Proofs/Lower/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4"
+        - "Step 5"
+      framework: "Antigravity"
+      tool_setup: >-
+        Architecture, dependency decomposition, Mathlib API verification, and red-team audit
+        conducted with Antigravity; individual leaf lemma proofs filled with Step 5 subagent
+        under strict Lean 4 compiler verification, directed and reviewed by Inaccessible-Aleph.
+  spend_usd: "not available"
+  notes: >-
+    AI assistance was material. The mathematics is credited to Erdős and Lovász (1975).
+
+fidelity:
+  divergences: >-
+    None. The Challenge copies `Erdos21.IsErdosLovaszFamily`, `Erdos21.f`, and
+    `Erdos21.erdos_21.variants.lower` verbatim from `FormalConjectures/ErdosProblems/21.lean`;
+    only `FormalConjecturesUtil` imports, attributes, and unrelated declarations are omitted.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Verified with Lean v4.33.1 (`-Dwarn.sorry=true -DwarningAsError=true`), `#print axioms`,
+    and kernel definitional-equality check against the upstream Formal Conjectures statement.
+    No independent human peer review is claimed.
+
+alignment:
+  namespace: "Erdos21"
+  statements:
+    - source: >-
+        Erdős and Lovász (1975): (8/3)n - 3 ≤ f(n) for all n.
+      lean: "Erdos21.erdos_21.variants.lower"
+      module: "Erdos21Proofs.Lower.Solution"
+      status: "proved"

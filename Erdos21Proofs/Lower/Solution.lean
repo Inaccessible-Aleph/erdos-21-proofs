@@ -1,31 +1,42 @@
-import FormalConjectures.ErdosProblems.«21»
+/-
+Copyright 2026 The Formal Conjectures Authors.
+Copyright 2026 Inaccessible-Aleph.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import Mathlib
 
 /-!
-# Proof of the Erdős–Lovász Lower Bound $\frac{8}{3}n - 3 \le f(n)$
+# Solution: Erdős Problem 21, Erdős–Lovász lower bound
 
-This standalone file proves the exact statement of `Erdos21.erdos_21.variants.lower`:
-```lean
-∀ (n : ℕ), (8 / 3 : ℝ) * n - 3 ≤ Erdos21.f n
-```
-against the exact definitions `Erdos21.IsErdosLovaszFamily` and `Erdos21.f` from
-`FormalConjectures.ErdosProblems.21`.
-
-## Proof architecture (Erdős–Lovász [ErLo75])
-1. For every `n ≥ 1`, the complete `n`-uniform hypergraph on `2n - 1` vertices witnesses
-   `∃ F, IsErdosLovaszFamily n F`, ensuring `csInf_mem` applies to `f n`.
-2. Two-stage greedy vertex removal (`d = 4`, then `d = 3`) yields vertex sets `X, Y` and residual
-   families `F₁, F₂` with `Δ(F₁) ≤ 3` and `Δ(F₂) ≤ 2`.
-3. Any nonempty `n`-uniform intersecting family `G` with `Δ(G) ≤ d + 1` satisfies
-   `G.card ≤ d * n + 1`, giving `F₁.card ≤ 2n + 1` and `F₂.card ≤ n + 1`.
-4. Pairing edges of `F₂` produces a cover `T` with `2 * T.card ≤ F₂.card + 1`, so
-   `2n ≤ 2|X| + 2|Y| + |F₂| + 1`.
-5. Combining the linear inequalities in `ℕ` yields `8 * n ≤ 3 * F.card + 9`, and casting to `ℝ`
-   gives `(8 / 3 : ℝ) * n - 3 ≤ f n`.
+Sorry-free Lean 4 proof of `Erdos21.erdos_21.variants.lower` (\frac{8}{3}n - 3 \le f(n)).
 -/
 
-namespace Erdos21Proofs
+@[expose] public section
 
-open Erdos21
+namespace Erdos21
+
+/-- An Erdős–Lovász family of order `n`: an intersecting family of `n`-sets such that every set
+of size at most `n - 1` is disjoint from some member. -/
+def IsErdosLovaszFamily (n : ℕ) (F : Finset (Finset ℕ)) : Prop :=
+  (∀ A ∈ F, A.card = n) ∧ (∀ A ∈ F, ∀ B ∈ F, (A ∩ B).Nonempty) ∧
+    ∀ S : Finset ℕ, S.card ≤ n - 1 → ∃ A ∈ F, Disjoint S A
+
+/-- `f n` is the minimal size of an Erdős–Lovász family of order `n`. -/
+noncomputable def f (n : ℕ) : ℕ :=
+  sInf {m : ℕ | ∃ F : Finset (Finset ℕ), IsErdosLovaszFamily n F ∧ F.card = m}
 
 /--
 For every `n ≥ 1`, an Erdős–Lovász family of order `n` exists (witnessed by all `n`-element
@@ -309,7 +320,7 @@ lemma eight_mul_le_three_mul_card_add_nine {n : ℕ} {F : Finset (Finset ℕ)}
 /--
 Erdős and Lovász [ErLo75] proved that $\frac{8}{3}n - 3 \le f(n)$ for all $n$.
 -/
-theorem erdos_21_lower (n : ℕ) : (8 / 3 : ℝ) * n - 3 ≤ f n := by
+theorem erdos_21.variants.lower (n : ℕ) : (8 / 3 : ℝ) * n - 3 ≤ f n := by
   by_cases hn0 : n = 0
   · subst n
     have h0 : (0 : ℝ) ≤ (f 0 : ℝ) := Nat.cast_nonneg _
@@ -330,4 +341,4 @@ theorem erdos_21_lower (n : ℕ) : (8 / 3 : ℝ) * n - 3 ≤ f n := by
       exact_mod_cast hnat
     linarith
 
-end Erdos21Proofs
+end Erdos21

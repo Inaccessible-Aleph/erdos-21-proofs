@@ -1,20 +1,42 @@
-import FormalConjectures.ErdosProblems.«21»
+/-
+Copyright 2026 The Formal Conjectures Authors.
+Copyright 2026 Inaccessible-Aleph.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+module
+
+public import Mathlib
 
 /-!
-# Proof of $f(3) = 6$ for Erdős Problem 21
+# Solution: Erdős Problem 21, exact value `f 3 = 6`
 
-This standalone file proves `Erdos21.f 3 = 6` against the exact definitions
-`Erdos21.IsErdosLovaszFamily` and `Erdos21.f` from `FormalConjectures.ErdosProblems.21`.
-
-- **Upper bound (`f 3 ≤ 6`)**: the Fano plane on `{0, 1, 2, 3, 4, 5, 6}` with one line
-  `{0, 1, 2}` removed (`fanoMinusOne`).
-- **Lower bound (`6 ≤ f 3`)**: a unified, case-split-free double-counting proof avoiding `ℕ`
-  subtraction, showing `d(x) + 3 ≤ F.card` for every vertex `x` and summing over any `A ∈ F`.
+Sorry-free Lean 4 proof of `Erdos21.erdos_21.variants.f_three` (Tripathi 2014).
 -/
 
-namespace Erdos21Proofs
+@[expose] public section
 
-open Erdos21
+namespace Erdos21
+
+/-- An Erdős–Lovász family of order `n`: an intersecting family of `n`-sets such that every set
+of size at most `n - 1` is disjoint from some member. -/
+def IsErdosLovaszFamily (n : ℕ) (F : Finset (Finset ℕ)) : Prop :=
+  (∀ A ∈ F, A.card = n) ∧ (∀ A ∈ F, ∀ B ∈ F, (A ∩ B).Nonempty) ∧
+    ∀ S : Finset ℕ, S.card ≤ n - 1 → ∃ A ∈ F, Disjoint S A
+
+/-- `f n` is the minimal size of an Erdős–Lovász family of order `n`. -/
+noncomputable def f (n : ℕ) : ℕ :=
+  sInf {m : ℕ | ∃ F : Finset (Finset ℕ), IsErdosLovaszFamily n F ∧ F.card = m}
 
 /-- The Fano plane on `{0, 1, 2, 3, 4, 5, 6}` with the line `{0, 1, 2}` removed. -/
 def fanoMinusOne : Finset (Finset ℕ) :=
@@ -215,7 +237,7 @@ lemma six_le_card_of_isErdosLovaszFamily_three {F : Finset (Finset ℕ)}
 Tripathi [Tr14] showed that $f(3) = 6$, witnessed from above by the Fano plane minus one line
 and from below by the degree double-counting bound.
 -/
-theorem f_three : f 3 = 6 := by
+theorem erdos_21.variants.f_three : f 3 = 6 := by
   have h6 : (6 : ℕ) ∈ {m : ℕ | ∃ F : Finset (Finset ℕ), IsErdosLovaszFamily 3 F ∧ F.card = m} :=
     ⟨fanoMinusOne, isErdosLovaszFamily_three_fanoMinusOne, by decide⟩
   unfold f
@@ -225,4 +247,4 @@ theorem f_three : f 3 = 6 := by
     rintro m ⟨F, hF, rfl⟩
     exact six_le_card_of_isErdosLovaszFamily_three hF
 
-end Erdos21Proofs
+end Erdos21

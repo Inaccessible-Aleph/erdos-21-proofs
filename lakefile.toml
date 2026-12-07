@@ -1,4 +1,5 @@
 name = "erdos_21_proofs"
+version = "0.1.0"
 defaultTargets = ["Erdos21Proofs"]
 
 [leanOptions]
@@ -6,10 +7,12 @@ pp.unicode.fun = true
 autoImplicit = false
 relaxedAutoImplicit = false
 
-[[require]]
-name = "formal_conjectures"
-git = "https://github.com/google-deepmind/formal-conjectures"
-rev = "e1528c85e79cbeb98f16943eeef9079c068c79e7"
-
 [[lean_lib]]
 name = "Erdos21Proofs"
+srcDir = "."
+globs = ["Erdos21Proofs.+"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"

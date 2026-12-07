@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Erdos21Proofs.Lower.Challenge",
+  "solution_module": "Erdos21Proofs.Lower.Solution",
+  "theorem_names": [
+    "Erdos21.erdos_21.variants.lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
