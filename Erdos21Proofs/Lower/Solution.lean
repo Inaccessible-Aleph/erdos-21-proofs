@@ -92,7 +92,7 @@ lemma exists_greedy_removal (d : ℕ) (hd : 1 ≤ d) (G : Finset (Finset ℕ)) :
       d * X.card + (G.filter (fun A => Disjoint X A)).card ≤ G.card ∧
       ∀ v : ℕ, ((G.filter (fun A => Disjoint X A)).filter (fun A => v ∈ A)).card < d := by
   induction hcard : G.card using Nat.strong_induction_on generalizing G with
-  | h m ih =>
+  | ind m ih =>
     by_cases hdeg : ∀ v : ℕ, (G.filter (fun A => v ∈ A)).card < d
     · have hG0 : G.filter (fun A => Disjoint (∅ : Finset ℕ) A) = G := by simp
       refine ⟨∅, ?_, ?_⟩
@@ -183,7 +183,7 @@ lemma exists_cover_of_intersecting (G : Finset (Finset ℕ))
     (hinter : ∀ A ∈ G, ∀ B ∈ G, (A ∩ B).Nonempty) :
     ∃ T : Finset ℕ, 2 * T.card ≤ G.card + 1 ∧ ∀ A ∈ G, ¬ Disjoint T A := by
   induction hcard : G.card using Nat.strong_induction_on generalizing G with
-  | h m ih =>
+  | ind m ih =>
     have hcases : m = 0 ∨ m = 1 ∨ 2 ≤ m := by omega
     rcases hcases with hm0 | hm1 | hm2
     · have hG0 : G = ∅ := Finset.card_eq_zero.mp (by omega)
