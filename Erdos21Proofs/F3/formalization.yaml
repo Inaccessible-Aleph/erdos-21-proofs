@@ -3,9 +3,11 @@ version: "v0.4"
 project:
   name: "Erdős Problem 21: exact value f(3) = 6"
   description: >-
-    The minimum cardinality f(3) of a 3-uniform intersecting family of finite sets with covering
-    (transversal) number 3 equals 6 (Tripathi, 2014): achieved by the Fano plane minus one line,
-    with no 5-edge family possible.
+    Proves f(3) = 6 (Tripathi, 2014), where for n ≥ 1, f(n) is the minimum cardinality of an
+    n-uniform intersecting family F of finite sets of natural numbers with covering (transversal)
+    number n (every finite set S with |S| ≤ n - 1 is disjoint from some member of F). For n = 3,
+    the upper bound f(3) ≤ 6 is achieved by the Fano plane minus one line, and the lower bound
+    6 ≤ f(3) shows no 5-edge qualifying family exists.
   authors:
     - "Inaccessible-Aleph"
   responsible_maintainers:

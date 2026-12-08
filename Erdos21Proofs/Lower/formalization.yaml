@@ -3,10 +3,16 @@ version: "v0.4"
 project:
   name: "Erdős Problem 21: Erdős–Lovász lower bound (8/3)n - 3 ≤ f(n)"
   description: >-
-    For every natural number n, every n-uniform intersecting family F of finite sets whose
-    covering (transversal) number is n (i.e. every set S of size at most n - 1 is disjoint
-    from some member of F) satisfies (8 / 3) * n - 3 ≤ f(n), where f(n) is the minimum size
-    of such a family (Erdős and Lovász, 1975).
+    For every integer n ≥ 1, let f(n) be the minimum cardinality of an n-uniform intersecting
+    family F of finite sets of natural numbers whose covering (transversal) number is n (every
+    finite set S with |S| ≤ n - 1 is disjoint from some member of F). This formalization proves
+    the Erdős–Lovász (1975) lower bound (8 / 3) * n - 3 ≤ f(n) for all n : ℕ. For n ≥ 1, the
+    feasible family set is nonempty (witnessed by the complete n-uniform hypergraph on 2n - 1
+    vertices), so f(n) is the actual minimum size; at n = 0, no qualifying family exists (the
+    disjointness condition at ∅ requires a member, 0-uniformity forces that member to be ∅, and
+    self-intersection fails), and the Lean inequality also covers n = 0 via the Mathlib
+    convention that the infimum of the empty set of natural numbers is 0 (sInf ∅ = 0, giving
+    -3 ≤ 0).
   authors:
     - "Inaccessible-Aleph"
   responsible_maintainers:
