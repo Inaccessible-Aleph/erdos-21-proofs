@@ -12,7 +12,7 @@ pairs depending only on canonical Mathlib (`v4.36.0`), with definitions copied v
    - Solution: `Erdos21Proofs/Lower/Solution.lean`
    - Comparator config: `Erdos21Proofs/Lower/comparator.json`
    - Metadata: `Erdos21Proofs/Lower/formalization.yaml`
-   - Statement: `∀ (n : �?, (8 / 3 : �? * n - 3 �?Erdos21.f n` (Erdős–Lovász, 1975).
+   - Statement: `∀ (n : ℕ), (8 / 3 : ℝ) * n - 3 ≤ Erdos21.f n` (Erdős–Lovász, 1975).
 
 2. **Exact value $f(3) = 6$ (`Erdos21.erdos_21.variants.f_three`)**:
    - Challenge: `Erdos21Proofs/F3/Challenge.lean`

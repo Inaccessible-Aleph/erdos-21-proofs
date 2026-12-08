@@ -1,11 +1,11 @@
 version: "v0.4"
 
 project:
-  name: "Erdős Problem 21: Erdős–Lovász lower bound (8/3)n - 3 �?f(n)"
+  name: "Erdős Problem 21: Erdős–Lovász lower bound (8/3)n - 3 ≤ f(n)"
   description: >-
     For every natural number n, every n-uniform intersecting family F of finite sets whose
     covering (transversal) number is n (i.e. every set S of size at most n - 1 is disjoint
-    from some member of F) satisfies (8 / 3) * n - 3 �?f(n), where f(n) is the minimum size
+    from some member of F) satisfies (8 / 3) * n - 3 ≤ f(n), where f(n) is the minimum size
     of such a family (Erdős and Lovász, 1975).
   authors:
     - "Inaccessible-Aleph"
@@ -23,7 +23,7 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Catalogs Erdős Problem 21 and records the Erdős–Lovász lower bound (8/3)n - 3 �?f(n).
+      Catalogs Erdős Problem 21 and records the Erdős–Lovász lower bound (8/3)n - 3 ≤ f(n).
   - title: "Problems and results on 3-chromatic hypergraphs and some related questions"
     authors:
       - "Paul Erdős"
@@ -34,7 +34,7 @@ sources:
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: >-
-      Original proof of the lower bound (8/3)n - 3 �?f(n) for intersecting n-uniform
+      Original proof of the lower bound (8/3)n - 3 ≤ f(n) for intersecting n-uniform
       hypergraphs with maximal covering number n.
 
 related_formalizations:
@@ -58,7 +58,7 @@ classification:
 status:
   scope: >-
     Proves `Erdos21.erdos_21.variants.lower` for all `n : ℕ` (including the degenerate case
-    `n = 0` via `-3 �?f 0` and nonemptiness of the feasible family set for all `n �?1` via the
+    `n = 0` via `-3 ≤ f 0` and nonemptiness of the feasible family set for all `n ≥ 1` via the
     complete `n`-uniform hypergraph on `2n - 1` vertices).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -109,7 +109,7 @@ alignment:
   namespace: "Erdos21"
   statements:
     - source: >-
-        Erdős and Lovász (1975): (8/3)n - 3 �?f(n) for all n.
+        Erdős and Lovász (1975): (8/3)n - 3 ≤ f(n) for all n.
       lean: "Erdos21.erdos_21.variants.lower"
       module: "Erdos21Proofs.Lower.Solution"
       status: "proved"
