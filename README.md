@@ -21,6 +21,13 @@ pairs depending only on canonical Mathlib (`v4.36.0`), with definitions copied v
    - Metadata: `Erdos21Proofs/F3/formalization.yaml`
    - Statement: `Erdos21.f 3 = 6` (Tripathi, 2014).
 
+3. **Exact value $f(4) = 9$ (`Erdos21.erdos_21.variants.f_four`)**:
+   - Challenge: `Erdos21Proofs/F4/Challenge.lean`
+   - Solution: `Erdos21Proofs/F4/Solution.lean`
+   - Comparator config: `Erdos21Proofs/F4/comparator.json`
+   - Metadata: `Erdos21Proofs/F4/formalization.yaml`
+   - Statement: `Erdos21.f 4 = 9` (Tripathi, 2014).
+
 ## Build & Verify
 
 ```bash

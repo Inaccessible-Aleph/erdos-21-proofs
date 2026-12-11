@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Erdos21Proofs.F4.Challenge",
+  "solution_module": "Erdos21Proofs.F4.Solution",
+  "theorem_names": [
+    "Erdos21.erdos_21.variants.f_four"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
